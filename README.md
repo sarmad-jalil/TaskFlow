@@ -11,6 +11,23 @@ TaskFlow is a React-based project management and task tracking application. It p
 - **User Profiles:** Manage and view user profile information.
 - **Responsive Layout:** A clean and responsive UI powered by Tailwind CSS and Lucide React icons.
 
+## Screenshots
+
+### Dashboard
+![Dashboard](./screenshots/Dashboard.png)
+
+### Projects
+![Projects](./screenshots/Projects.png)
+
+### Tasks
+![Tasks](./screenshots/Tasks.png)
+
+### Profile
+![Profile](./screenshots/Profile.png)
+
+### Login
+![Login](./screenshots/Login.png)
+
 ## Tech Stack
 
 - **Framework:** [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
