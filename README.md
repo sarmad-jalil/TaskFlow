@@ -1,73 +1,72 @@
-# React + TypeScript + Vite
+# TaskFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TaskFlow is a React-based project management and task tracking application. It provides users with a comprehensive dashboard to manage projects and tasks efficiently, utilizing modern web technologies.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Authentication:** Secure user signup, login, and protected routes using Supabase Authentication.
+- **Projects Management:** View, create, and manage projects. Navigate to detailed project views.
+- **Task Tracking:** Track tasks related to specific projects or globally.
+- **Dashboard:** An overview of your assigned projects, tasks, and recent activity.
+- **User Profiles:** Manage and view user profile information.
+- **Responsive Layout:** A clean and responsive UI powered by Tailwind CSS and Lucide React icons.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework:** [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Routing:** [React Router 7](https://reactrouter.com/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Backend/Auth:** [Supabase](https://supabase.com/)
+- **Notifications:** [React Hot Toast](https://react-hot-toast.com/)
+- **Language:** TypeScript
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js (v18 or higher recommended)
+- npm or yarn
+- A Supabase project with configured Database and Authentication
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Clone the repository and navigate to the project directory:
+   ```bash
+   cd TaskFlow
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Install the dependencies:
+   ```bash
+   npm install
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. Set up the environment variables:
+   Create a `.env` file in the root of the project and add your Supabase credentials.
+   ```env
+   VITE_SUPABASE_URL=your_supabase_project_url
+   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:5173](http://localhost:5173) in your browser to view the application.
+
+## Project Structure
+
+- `src/components/`: Reusable UI components including layouts and protected route wrappers.
+- `src/pages/`: Application views corresponding to the routes (Dashboard, Projects, Tasks, etc.).
+- `src/services/`: API services and database wrappers for Supabase interactions.
+- `src/context/`: React Context providers (Auth context).
+- `src/router.tsx`: Application routing configuration.
+
+## Available Scripts
+
+- `npm run dev` - Starts the Vite development server.
+- `npm run build` - Builds the application for production using TypeScript and Vite.
+- `npm run lint` - Runs ESLint to check for code quality and formatting issues.
+- `npm run preview` - Previews the production build locally.
+
