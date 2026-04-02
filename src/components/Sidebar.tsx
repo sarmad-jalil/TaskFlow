@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -25,6 +26,7 @@ const navItems = [
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { signOut } = useAuth();
   const navigate = useNavigate();
+  const [showSignoutModal, setShowSignoutModal] = useState(false);
 
   const handleSignOut = async () => {
     await signOut();
@@ -74,12 +76,27 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
         {/* Sign Out */}
         <div className="sidebar-footer">
-          <button className="sidebar-link sidebar-signout" onClick={handleSignOut}>
+          <button className="sidebar-link sidebar-signout" onClick={() => setShowSignoutModal(true)}>
             <LogOut size={18} />
             <span>Sign Out</span>
           </button>
         </div>
       </aside>
+
+      {showSignoutModal && (
+        <div className="modal-overlay" onClick={() => setShowSignoutModal(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 400 }}>
+            <h2 className="modal-title" style={{ marginBottom: 12 }}>Sign Out</h2>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: 24 }}>
+              Are you sure you want to sign out of your account?
+            </p>
+            <div className="form-actions" style={{ marginTop: 0 }}>
+              <button className="btn-secondary" onClick={() => setShowSignoutModal(false)}>Cancel</button>
+              <button className="btn-danger" onClick={handleSignOut}>Sign Out</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <style>{`
         .sidebar-overlay {
