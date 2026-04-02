@@ -7,7 +7,7 @@ import {
   User,
   LogOut,
   X,
-  Zap,
+  Workflow,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -46,7 +46,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         <div className="sidebar-header">
           <div className="sidebar-logo">
             <div className="sidebar-logo-icon">
-              <Zap size={20} />
+              <Workflow size={20} />
             </div>
             <span className="sidebar-logo-text">TaskFlow</span>
           </div>

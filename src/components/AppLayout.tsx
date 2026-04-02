@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router';
 import Sidebar from './Sidebar';
-import { Menu } from 'lucide-react';
+import { Menu, Workflow } from 'lucide-react';
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -20,7 +20,17 @@ export default function AppLayout() {
           >
             <Menu size={22} />
           </button>
-          <span className="mobile-header-title">TaskFlow</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{
+              width: 24, height: 24,
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
+              borderRadius: 'var(--radius-sm)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white'
+            }}>
+              <Workflow size={14} />
+            </div>
+            <span className="mobile-header-title">TaskFlow</span>
+          </div>
           <div style={{ width: 36 }} />
         </header>
 

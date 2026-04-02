@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TaskService, type Task, type TaskInsert } from '../services/tasks';
 import { ProjectService, type Project } from '../services/projects';
+import CustomSelect from '../components/CustomSelect';
 import {
   Plus, Trash2, X, CheckSquare,
   CheckCircle2, Clock, Circle, Filter,
@@ -111,20 +112,28 @@ export default function Tasks() {
         marginBottom: 20, flexWrap: 'wrap',
       }}>
         <Filter size={16} style={{ color: 'var(--text-tertiary)' }} />
-        <select className="input-field" style={{ width: 'auto', minWidth: 120 }}
-          value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-          <option value="all">All Status</option>
-          <option value="todo">To Do</option>
-          <option value="in_progress">In Progress</option>
-          <option value="done">Done</option>
-        </select>
-        <select className="input-field" style={{ width: 'auto', minWidth: 120 }}
-          value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}>
-          <option value="all">All Priority</option>
-          <option value="high">High</option>
-          <option value="medium">Medium</option>
-          <option value="low">Low</option>
-        </select>
+        <CustomSelect 
+          style={{ width: '100%', minWidth: 140, maxWidth: 160, padding: 0 }}
+          value={statusFilter} 
+          onChange={setStatusFilter}
+          options={[
+            { value: 'all', label: 'All Status' },
+            { value: 'todo', label: 'To Do' },
+            { value: 'in_progress', label: 'In Progress' },
+            { value: 'done', label: 'Done' }
+          ]}
+        />
+        <CustomSelect 
+          style={{ width: '100%', minWidth: 140, maxWidth: 160, padding: 0 }}
+          value={priorityFilter} 
+          onChange={setPriorityFilter}
+          options={[
+            { value: 'all', label: 'All Priority' },
+            { value: 'high', label: 'High' },
+            { value: 'medium', label: 'Medium' },
+            { value: 'low', label: 'Low' }
+          ]}
+        />
         {(statusFilter !== 'all' || priorityFilter !== 'all') && (
           <button className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.75rem' }}
             onClick={() => { setStatusFilter('all'); setPriorityFilter('all'); }}>
@@ -235,23 +244,27 @@ export default function Tasks() {
               </div>
               <div className="form-group">
                 <label className="input-label">Project</label>
-                <select className="input-field" value={form.project_id || ''}
-                  onChange={(e) => setForm({ ...form, project_id: e.target.value || null })}>
-                  <option value="">No Project</option>
-                  {projects.map(p => (
-                    <option key={p.id} value={p.id}>{p.name}</option>
-                  ))}
-                </select>
+                <CustomSelect
+                  value={form.project_id || ''}
+                  onChange={(val) => setForm({ ...form, project_id: val || null })}
+                  options={[
+                    { value: '', label: 'No Project' },
+                    ...projects.map(p => ({ value: p.id, label: p.name }))
+                  ]}
+                />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div className="form-group">
                   <label className="input-label">Priority</label>
-                  <select className="input-field" value={form.priority}
-                    onChange={(e) => setForm({ ...form, priority: e.target.value as Task['priority'] })}>
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                  </select>
+                  <CustomSelect
+                    value={form.priority || 'medium'}
+                    onChange={(val) => setForm({ ...form, priority: val as Task['priority'] })}
+                    options={[
+                      { value: 'low', label: 'Low' },
+                      { value: 'medium', label: 'Medium' },
+                      { value: 'high', label: 'High' }
+                    ]}
+                  />
                 </div>
                 <div className="form-group">
                   <label className="input-label">Due Date</label>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router';
 import { ProjectService, type Project } from '../services/projects';
 import { TaskService, type Task, type TaskInsert } from '../services/tasks';
+import CustomSelect from '../components/CustomSelect';
 import { ArrowLeft, Plus, Trash2, X, CheckCircle2, Clock, Circle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -232,21 +233,27 @@ export default function ProjectDetail() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div className="form-group">
                   <label className="input-label">Status</label>
-                  <select className="input-field" value={form.status}
-                    onChange={(e) => setForm({ ...form, status: e.target.value as Task['status'] })}>
-                    <option value="todo">To Do</option>
-                    <option value="in_progress">In Progress</option>
-                    <option value="done">Done</option>
-                  </select>
+                  <CustomSelect
+                    value={form.status || 'todo'}
+                    onChange={(val) => setForm({ ...form, status: val as Task['status'] })}
+                    options={[
+                      { value: 'todo', label: 'To Do' },
+                      { value: 'in_progress', label: 'In Progress' },
+                      { value: 'done', label: 'Done' }
+                    ]}
+                  />
                 </div>
                 <div className="form-group">
                   <label className="input-label">Priority</label>
-                  <select className="input-field" value={form.priority}
-                    onChange={(e) => setForm({ ...form, priority: e.target.value as Task['priority'] })}>
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                  </select>
+                  <CustomSelect
+                    value={form.priority || 'medium'}
+                    onChange={(val) => setForm({ ...form, priority: val as Task['priority'] })}
+                    options={[
+                      { value: 'low', label: 'Low' },
+                      { value: 'medium', label: 'Medium' },
+                      { value: 'high', label: 'High' }
+                    ]}
+                  />
                 </div>
               </div>
               <div className="form-actions">

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthService, type Signup as SignupCredentials } from '../services/auth';
-import { Mail, Lock, User, ArrowRight, Zap } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, Workflow } from 'lucide-react';
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -41,7 +41,7 @@ export default function Signup() {
             borderRadius: 'var(--radius-sm)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white'
           }}>
-            <Zap size={20} />
+            <Workflow size={20} />
           </div>
           <span style={{
             fontSize: '1.3rem', fontWeight: 800,
